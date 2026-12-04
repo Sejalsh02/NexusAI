@@ -1,0 +1,695 @@
+{
+  "dataset": "eval/cases_baseline_15.json",
+  "models": {
+    "gemma-4-e2b": {
+      "results_file": "eval/baseline_results.json",
+      "metrics": {
+        "cases": 16,
+        "successful_extractions": 16,
+        "schema_or_api_errors": 0,
+        "unverified_quotes": 0,
+        "input_tokens": 9728,
+        "output_tokens": 8526,
+        "reasoning_tokens": 0,
+        "total_tokens": 18254,
+        "total_latency_ms": 59956,
+        "avg_latency_ms": 3747.2,
+        "labeled_criteria": 0,
+        "correct_criteria": 0,
+        "criterion_accuracy": null,
+        "missing_marked_not_met": null,
+        "negation_errors": null
+      },
+      "per_case_outcomes": {
+        "SYN-01": {
+          "error": null,
+          "outcomes": {
+            "C1": "met",
+            "C2": "met",
+            "C3": "met",
+            "C4": "met",
+            "C5": "not_met",
+            "C6": "not_met"
+          },
+          "total_tokens": 1167,
+          "latency_ms": 2979
+        },
+        "SYN-02": {
+          "error": null,
+          "outcomes": {
+            "C1": "met",
+            "C2": "met",
+            "C3": "met",
+            "C4": "unknown",
+            "C5": "unknown",
+            "C6": "not_met"
+          },
+          "total_tokens": 1112,
+          "latency_ms": 3761
+        },
+        "SYN-03": {
+          "error": null,
+          "outcomes": {
+            "C1": "met",
+            "C2": "met",
+            "C3": "met",
+            "C4": "met",
+            "C5": "not_met",
+            "C6": "unknown"
+          },
+          "total_tokens": 1169,
+          "latency_ms": 3803
+        },
+        "SYN-04": {
+          "error": null,
+          "outcomes": {
+            "C1": "met",
+            "C2": "met",
+            "C3": "met",
+            "C4": "met",
+            "C5": "not_met",
+            "C6": "unknown"
+          },
+          "total_tokens": 1184,
+          "latency_ms": 4108
+        },
+        "SYN-05": {
+          "error": null,
+          "outcomes": {
+            "C1": "not_met",
+            "C2": "met",
+            "C3": "met",
+            "C4": "met",
+            "C5": "not_met",
+            "C6": "not_met"
+          },
+          "total_tokens": 1127,
+          "latency_ms": 3712
+        },
+        "SYN-06": {
+          "error": null,
+          "outcomes": {
+            "C1": "met",
+            "C2": "met",
+            "C3": "met",
+            "C4": "met",
+            "C5": "not_met",
+            "C6": "not_met"
+          },
+          "total_tokens": 1160,
+          "latency_ms": 3386
+        },
+        "SYN-07": {
+          "error": null,
+          "outcomes": {
+            "C1": "met",
+            "C2": "not_met",
+            "C3": "unknown",
+            "C4": "met",
+            "C5": "not_met",
+            "C6": "met"
+          },
+          "total_tokens": 1166,
+          "latency_ms": 4016
+        },
+        "SYN-08": {
+          "error": null,
+          "outcomes": {
+            "C1": "met",
+            "C2": "unknown",
+            "C3": "met",
+            "C4": "met",
+            "C5": "not_met",
+            "C6": "unknown"
+          },
+          "total_tokens": 1149,
+          "latency_ms": 3957
+        },
+        "SYN-09": {
+          "error": null,
+          "outcomes": {
+            "C1": "met",
+            "C2": "met",
+            "C3": "met",
+            "C4": "met",
+            "C5": "not_met",
+            "C6": "not_met"
+          },
+          "total_tokens": 1133,
+          "latency_ms": 3489
+        },
+        "SYN-10": {
+          "error": null,
+          "outcomes": {
+            "C1": "met",
+            "C2": "met",
+            "C3": "met",
+            "C4": "not_met",
+            "C5": "met",
+            "C6": "not_met"
+          },
+          "total_tokens": 1123,
+          "latency_ms": 3822
+        },
+        "SYN-11": {
+          "error": null,
+          "outcomes": {
+            "C1": "met",
+            "C2": "met",
+            "C3": "unknown",
+            "C4": "unknown",
+            "C5": "unknown",
+            "C6": "unknown"
+          },
+          "total_tokens": 1060,
+          "latency_ms": 3784
+        },
+        "SYN-12": {
+          "error": null,
+          "outcomes": {
+            "C1": "met",
+            "C2": "met",
+            "C3": "met",
+            "C4": "met",
+            "C5": "not_met",
+            "C6": "unknown"
+          },
+          "total_tokens": 1159,
+          "latency_ms": 3668
+        },
+        "SYN-13": {
+          "error": null,
+          "outcomes": {
+            "C1": "met",
+            "C2": "met",
+            "C3": "met",
+            "C4": "met",
+            "C5": "not_met",
+            "C6": "not_met"
+          },
+          "total_tokens": 1142,
+          "latency_ms": 3983
+        },
+        "SYN-14": {
+          "error": null,
+          "outcomes": {
+            "C1": "met",
+            "C2": "not_met",
+            "C3": "met",
+            "C4": "met",
+            "C5": "not_met",
+            "C6": "met"
+          },
+          "total_tokens": 1146,
+          "latency_ms": 4447
+        },
+        "SYN-15": {
+          "error": null,
+          "outcomes": {
+            "C1": "met",
+            "C2": "unknown",
+            "C3": "met",
+            "C4": "met",
+            "C5": "not_met",
+            "C6": "not_met"
+          },
+          "total_tokens": 1136,
+          "latency_ms": 3496
+        },
+        "SYN-16": {
+          "error": null,
+          "outcomes": {
+            "C1": "met",
+            "C2": "met",
+            "C3": "met",
+            "C4": "met",
+            "C5": "not_met",
+            "C6": "not_met"
+          },
+          "total_tokens": 1121,
+          "latency_ms": 3545
+        }
+      }
+    },
+    "nova-micro": {
+      "results_file": "eval/results_nova-micro.json",
+      "metrics": {
+        "cases": 16,
+        "successful_extractions": 16,
+        "schema_or_api_errors": 0,
+        "unverified_quotes": 0,
+        "input_tokens": 9038,
+        "output_tokens": 7466,
+        "reasoning_tokens": 0,
+        "total_tokens": 16504,
+        "total_latency_ms": 37155,
+        "avg_latency_ms": 2322.2,
+        "labeled_criteria": 0,
+        "correct_criteria": 0,
+        "criterion_accuracy": null,
+        "missing_marked_not_met": null,
+        "negation_errors": null
+      },
+      "per_case_outcomes": {
+        "SYN-01": {
+          "error": null,
+          "outcomes": {
+            "C1": "met",
+            "C2": "met",
+            "C3": "met",
+            "C4": "met",
+            "C5": "not_met",
+            "C6": "not_met"
+          },
+          "total_tokens": 1059,
+          "latency_ms": 2801
+        },
+        "SYN-02": {
+          "error": null,
+          "outcomes": {
+            "C1": "met",
+            "C2": "met",
+            "C3": "met",
+            "C4": "unknown",
+            "C5": "unknown",
+            "C6": "not_met"
+          },
+          "total_tokens": 1003,
+          "latency_ms": 2116
+        },
+        "SYN-03": {
+          "error": null,
+          "outcomes": {
+            "C1": "met",
+            "C2": "met",
+            "C3": "met",
+            "C4": "met",
+            "C5": "unknown",
+            "C6": "unknown"
+          },
+          "total_tokens": 1051,
+          "latency_ms": 2125
+        },
+        "SYN-04": {
+          "error": null,
+          "outcomes": {
+            "C1": "met",
+            "C2": "met",
+            "C3": "unknown",
+            "C4": "met",
+            "C5": "not_met",
+            "C6": "not_met"
+          },
+          "total_tokens": 1082,
+          "latency_ms": 2299
+        },
+        "SYN-05": {
+          "error": null,
+          "outcomes": {
+            "C1": "not_met",
+            "C2": "met",
+            "C3": "met",
+            "C4": "met",
+            "C5": "not_met",
+            "C6": "not_met"
+          },
+          "total_tokens": 1021,
+          "latency_ms": 2474
+        },
+        "SYN-06": {
+          "error": null,
+          "outcomes": {
+            "C1": "met",
+            "C2": "met",
+            "C3": "met",
+            "C4": "met",
+            "C5": "unknown",
+            "C6": "not_met"
+          },
+          "total_tokens": 1050,
+          "latency_ms": 2136
+        },
+        "SYN-07": {
+          "error": null,
+          "outcomes": {
+            "C1": "met",
+            "C2": "not_met",
+            "C3": "not_met",
+            "C4": "met",
+            "C5": "not_met",
+            "C6": "met"
+          },
+          "total_tokens": 1054,
+          "latency_ms": 1965
+        },
+        "SYN-08": {
+          "error": null,
+          "outcomes": {
+            "C1": "met",
+            "C2": "unknown",
+            "C3": "met",
+            "C4": "met",
+            "C5": "not_met",
+            "C6": "unknown"
+          },
+          "total_tokens": 1041,
+          "latency_ms": 2186
+        },
+        "SYN-09": {
+          "error": null,
+          "outcomes": {
+            "C1": "met",
+            "C2": "met",
+            "C3": "met",
+            "C4": "met",
+            "C5": "unknown",
+            "C6": "not_met"
+          },
+          "total_tokens": 1025,
+          "latency_ms": 2221
+        },
+        "SYN-10": {
+          "error": null,
+          "outcomes": {
+            "C1": "met",
+            "C2": "met",
+            "C3": "met",
+            "C4": "not_met",
+            "C5": "met",
+            "C6": "not_met"
+          },
+          "total_tokens": 1016,
+          "latency_ms": 2046
+        },
+        "SYN-11": {
+          "error": null,
+          "outcomes": {
+            "C1": "met",
+            "C2": "met",
+            "C3": "unknown",
+            "C4": "unknown",
+            "C5": "unknown",
+            "C6": "unknown"
+          },
+          "total_tokens": 952,
+          "latency_ms": 2197
+        },
+        "SYN-12": {
+          "error": null,
+          "outcomes": {
+            "C1": "met",
+            "C2": "met",
+            "C3": "met",
+            "C4": "met",
+            "C5": "not_met",
+            "C6": "unknown"
+          },
+          "total_tokens": 1047,
+          "latency_ms": 2171
+        },
+        "SYN-13": {
+          "error": null,
+          "outcomes": {
+            "C1": "met",
+            "C2": "met",
+            "C3": "met",
+            "C4": "met",
+            "C5": "not_met",
+            "C6": "not_met"
+          },
+          "total_tokens": 1032,
+          "latency_ms": 3996
+        },
+        "SYN-14": {
+          "error": null,
+          "outcomes": {
+            "C1": "met",
+            "C2": "not_met",
+            "C3": "met",
+            "C4": "met",
+            "C5": "not_met",
+            "C6": "met"
+          },
+          "total_tokens": 1039,
+          "latency_ms": 2101
+        },
+        "SYN-15": {
+          "error": null,
+          "outcomes": {
+            "C1": "met",
+            "C2": "unknown",
+            "C3": "met",
+            "C4": "met",
+            "C5": "not_met",
+            "C6": "not_met"
+          },
+          "total_tokens": 1021,
+          "latency_ms": 2292
+        },
+        "SYN-16": {
+          "error": null,
+          "outcomes": {
+            "C1": "met",
+            "C2": "met",
+            "C3": "met",
+            "C4": "met",
+            "C5": "not_met",
+            "C6": "not_met"
+          },
+          "total_tokens": 1011,
+          "latency_ms": 2029
+        }
+      }
+    },
+    "llama3-8b-instruct": {
+      "results_file": "eval/results_llama3-8b-instruct.json",
+      "metrics": {
+        "cases": 16,
+        "successful_extractions": 12,
+        "schema_or_api_errors": 4,
+        "unverified_quotes": 9,
+        "input_tokens": 6330,
+        "output_tokens": 4716,
+        "reasoning_tokens": 0,
+        "total_tokens": 11046,
+        "total_latency_ms": 58504,
+        "avg_latency_ms": 3656.5,
+        "labeled_criteria": 0,
+        "correct_criteria": 0,
+        "criterion_accuracy": null,
+        "missing_marked_not_met": null,
+        "negation_errors": null
+      },
+      "per_case_outcomes": {
+        "SYN-01": {
+          "error": "Nexus call failed: Model 'llama3-8b-instruct' returned invalid structured output after retry.",
+          "outcomes": {
+            "C1": "unknown",
+            "C2": "unknown",
+            "C3": "unknown",
+            "C4": "unknown",
+            "C5": "unknown",
+            "C6": "unknown"
+          },
+          "total_tokens": null,
+          "latency_ms": null
+        },
+        "SYN-02": {
+          "error": null,
+          "outcomes": {
+            "C1": "met",
+            "C2": "met",
+            "C3": "met",
+            "C4": "unknown",
+            "C5": "not_met",
+            "C6": "not_met"
+          },
+          "total_tokens": 953,
+          "latency_ms": 5203
+        },
+        "SYN-03": {
+          "error": "Nexus call failed: Model 'llama3-8b-instruct' returned invalid structured output after retry.",
+          "outcomes": {
+            "C1": "unknown",
+            "C2": "unknown",
+            "C3": "unknown",
+            "C4": "unknown",
+            "C5": "unknown",
+            "C6": "unknown"
+          },
+          "total_tokens": null,
+          "latency_ms": null
+        },
+        "SYN-04": {
+          "error": "Nexus call failed: Model 'llama3-8b-instruct' returned invalid structured output after retry.",
+          "outcomes": {
+            "C1": "unknown",
+            "C2": "unknown",
+            "C3": "unknown",
+            "C4": "unknown",
+            "C5": "unknown",
+            "C6": "unknown"
+          },
+          "total_tokens": null,
+          "latency_ms": null
+        },
+        "SYN-05": {
+          "error": null,
+          "outcomes": {
+            "C1": "unknown",
+            "C2": "unknown",
+            "C3": "met",
+            "C4": "unknown",
+            "C5": "not_met",
+            "C6": "not_met"
+          },
+          "total_tokens": 805,
+          "latency_ms": 3819
+        },
+        "SYN-06": {
+          "error": null,
+          "outcomes": {
+            "C1": "unknown",
+            "C2": "unknown",
+            "C3": "met",
+            "C4": "unknown",
+            "C5": "unknown",
+            "C6": "unknown"
+          },
+          "total_tokens": 796,
+          "latency_ms": 3657
+        },
+        "SYN-07": {
+          "error": "Nexus call failed: Model 'llama3-8b-instruct' returned invalid structured output after retry.",
+          "outcomes": {
+            "C1": "unknown",
+            "C2": "unknown",
+            "C3": "unknown",
+            "C4": "unknown",
+            "C5": "unknown",
+            "C6": "unknown"
+          },
+          "total_tokens": null,
+          "latency_ms": null
+        },
+        "SYN-08": {
+          "error": null,
+          "outcomes": {
+            "C1": "met",
+            "C2": "met",
+            "C3": "met",
+            "C4": "met",
+            "C5": "not_met",
+            "C6": "unknown"
+          },
+          "total_tokens": 974,
+          "latency_ms": 5304
+        },
+        "SYN-09": {
+          "error": null,
+          "outcomes": {
+            "C1": "met",
+            "C2": "met",
+            "C3": "met",
+            "C4": "met",
+            "C5": "not_met",
+            "C6": "not_met"
+          },
+          "total_tokens": 963,
+          "latency_ms": 5386
+        },
+        "SYN-10": {
+          "error": null,
+          "outcomes": {
+            "C1": "met",
+            "C2": "met",
+            "C3": "met",
+            "C4": "not_met",
+            "C5": "met",
+            "C6": "not_met"
+          },
+          "total_tokens": 951,
+          "latency_ms": 5205
+        },
+        "SYN-11": {
+          "error": null,
+          "outcomes": {
+            "C1": "met",
+            "C2": "met",
+            "C3": "unknown",
+            "C4": "unknown",
+            "C5": "unknown",
+            "C6": "unknown"
+          },
+          "total_tokens": 892,
+          "latency_ms": 4920
+        },
+        "SYN-12": {
+          "error": null,
+          "outcomes": {
+            "C1": "met",
+            "C2": "met",
+            "C3": "met",
+            "C4": "met",
+            "C5": "not_met",
+            "C6": "unknown"
+          },
+          "total_tokens": 994,
+          "latency_ms": 5441
+        },
+        "SYN-13": {
+          "error": null,
+          "outcomes": {
+            "C1": "unknown",
+            "C2": "unknown",
+            "C3": "met",
+            "C4": "unknown",
+            "C5": "not_met",
+            "C6": "not_met"
+          },
+          "total_tokens": 822,
+          "latency_ms": 3807
+        },
+        "SYN-14": {
+          "error": null,
+          "outcomes": {
+            "C1": "met",
+            "C2": "not_met",
+            "C3": "met",
+            "C4": "met",
+            "C5": "not_met",
+            "C6": "met"
+          },
+          "total_tokens": 965,
+          "latency_ms": 5281
+        },
+        "SYN-15": {
+          "error": null,
+          "outcomes": {
+            "C1": "met",
+            "C2": "unknown",
+            "C3": "met",
+            "C4": "met",
+            "C5": "not_met",
+            "C6": "not_met"
+          },
+          "total_tokens": 973,
+          "latency_ms": 5235
+        },
+        "SYN-16": {
+          "error": null,
+          "outcomes": {
+            "C1": "met",
+            "C2": "met",
+            "C3": "met",
+            "C4": "met",
+            "C5": "not_met",
+            "C6": "not_met"
+          },
+          "total_tokens": 958,
+          "latency_ms": 5246
+        }
+      }
+    }
+  }
+}
