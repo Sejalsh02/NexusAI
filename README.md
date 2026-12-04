@@ -9,7 +9,7 @@ TrialBridge helps clinical research coordinators pre-screen synthetic patient su
 
 ## Project Links
 - **Deployed Application:** `<ADD_DEPLOYED_URL_AFTER_HOSTING>` (recommended free single-service host: Hugging Face Spaces Docker SDK or Render)
-- **GitHub Repository:** `<ADD_PUBLIC_GITHUB_URL>`
+- **GitHub Repository:** https://github.com/Sejalsh02/NexusAI
 - **Demo Video (<=3 min):** `<ADD_VIDEO_LINK>`
 - **LinkedIn Showcase:** `<ADD_LINKEDIN_POST_URL>`
 - **Real Reference Clinical Trial:** ClinicalTrials.gov **[NCT03315143](https://clinicaltrials.gov/study/NCT03315143)** (SCORED — Type 2 Diabetes & Moderate Renal Impairment)

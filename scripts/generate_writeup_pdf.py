@@ -92,7 +92,7 @@ def build_pdf() -> None:
     section(
         "5. Project Links",
         "Deployed Application: <ADD_DEPLOYED_URL>\n"
-        "Public GitHub Repository: <ADD_PUBLIC_GITHUB_URL>\n"
+        "Public GitHub Repository: https://github.com/Sejalsh02/NexusAI\n"
         "Real Reference Trial: https://clinicaltrials.gov/study/NCT03315143",
     )
 

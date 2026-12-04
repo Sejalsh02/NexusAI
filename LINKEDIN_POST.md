@@ -22,7 +22,7 @@ We built a multimodal, token-efficient, and security-hardened clinical trial pre
 
 **Links & Artifacts:**  
 - **Live App:** `<DEPLOYED_URL>`  
-- **GitHub Repo:** `<GITHUB_URL>`  
+- **GitHub Repo:** https://github.com/Sejalsh02/NexusAI  
 - **One-Page Write-Up & 3-Minute Demo Video:** Attached below!  
 
 Grateful to our mentors and teammates `<TEAM_MEMBERS>`!  
