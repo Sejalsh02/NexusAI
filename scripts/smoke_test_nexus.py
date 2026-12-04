@@ -23,6 +23,7 @@ from pathlib import Path
 from typing import Any
 
 from dotenv import load_dotenv
+import httpx
 from openai import OpenAI
 from PIL import Image, ImageDraw
 
@@ -34,6 +35,7 @@ TEXT_MODELS = [
     "gpt-5-nano",
     "claude-haiku-5-5",
     "gemma-4-e2b",
+    "gpt-6-luna",
     "nova-micro",
     "mistral-7b-instruct",
     "llama3-8b-instruct",
@@ -44,12 +46,14 @@ VISION_MODELS = [
     "gpt-5-nano",
     "claude-haiku-5-5",
     "gemma-4-e2b",
+    "gpt-6-luna",
 ]
 
 TTS_MODEL = "polly-standard"
 TTS_VOICES_TO_TEST = ["Joanna", "Matthew", "alloy"]
 TTS_FORMATS_TO_TEST = ["mp3", "wav"]
 STT_MODEL = "whisper-1"
+PACE_SECONDS = float(os.getenv("SMOKE_PACE_SECONDS", "6.5"))
 
 
 def make_client() -> OpenAI:
@@ -66,7 +70,12 @@ def make_client() -> OpenAI:
         )
         sys.exit(1)
 
-    return OpenAI(api_key=api_key, base_url=base_url, timeout=45.0)
+    return OpenAI(
+        api_key=api_key,
+        base_url=base_url,
+        max_retries=0,
+        http_client=httpx.Client(timeout=20.0),
+    )
 
 
 def extract_usage(response: Any) -> dict[str, Any]:
@@ -278,6 +287,17 @@ def test_stt(client: OpenAI, audio_path: Path) -> dict[str, Any]:
 
 
 def main() -> None:
+    import argparse
+    import wave
+
+    parser = argparse.ArgumentParser(description="Nexus AI Phase 0 Smoke Test")
+    parser.add_argument(
+        "--skip-known-broken",
+        action="store_true",
+        help="Skip models/calls already known to fail upstream auth/billing, and pace calls to avoid 10 req/min 429.",
+    )
+    args = parser.parse_args()
+
     client = make_client()
     images = create_synthetic_lab_images()
     report: dict[str, Any] = {
@@ -288,27 +308,51 @@ def main() -> None:
         "stt": [],
     }
 
+    def pace() -> None:
+        if PACE_SECONDS > 0:
+            time.sleep(PACE_SECONDS)
+
+    text_list = (
+        ["gemma-4-e2b", "gpt-6-luna", "nova-micro", "mistral-7b-instruct", "llama3-8b-instruct"]
+        if args.skip_known_broken
+        else TEXT_MODELS
+    )
+    json_list = (
+        ["gemma-4-e2b", "gpt-6-luna", "nova-micro"]
+        if args.skip_known_broken
+        else ["gemini-3.1-flash-lite", "gpt-5-nano", "claude-haiku-5-5", "gemma-4-e2b", "nova-micro"]
+    )
+    vision_list = (
+        ["gemma-4-e2b", "gpt-6-luna"]
+        if args.skip_known_broken
+        else VISION_MODELS
+    )
+
     print("\n=== 1. Text Chat Completions (plain prompt JSON) ===")
-    for model in TEXT_MODELS:
+    for model in text_list:
         res = test_text_chat(client, model, use_json_mode=False)
         report["text_plain"].append(res)
         status = "PASS" if res["ok"] else "FAIL"
         print(f"  [{status}] {model:24s} latency={res['latency_s']}s usage={res.get('usage', res.get('error'))}")
+        pace()
 
     print("\n=== 2. Text Chat Completions (response_format=json_object) ===")
-    for model in ["gemini-3.1-flash-lite", "gpt-5-nano", "claude-haiku-5-5", "nova-micro"]:
+    for model in json_list:
         res = test_text_chat(client, model, use_json_mode=True)
         report["text_json_mode"].append(res)
         status = "PASS" if res["ok"] else "FAIL"
         print(f"  [{status}] {model:24s} latency={res['latency_s']}s info={res.get('valid_json', res.get('error'))}")
+        pace()
 
     print("\n=== 3. Vision (base64 image_url, single-call transcribe + extract) ===")
-    for model in VISION_MODELS:
+    for model in vision_list:
         for fmt_key, mime in [("png", "image/png"), ("jpg", "image/jpeg")]:
             res = test_vision(client, model, images[fmt_key], mime)
             report["vision"].append(res)
             status = "PASS" if res["ok"] else "FAIL"
-            print(f"  [{status}] {model:24s} ({fmt_key}) latency={res['latency_s']}s")
+            info = res.get("preview", res.get("error"))
+            print(f"  [{status}] {model:24s} ({fmt_key}) latency={res['latency_s']}s info={info}")
+            pace()
 
     print("\n=== 4. Text-to-Speech (polly-standard voices & formats) ===")
     generated_audio: list[Path] = []
@@ -317,19 +361,29 @@ def main() -> None:
             res = test_tts(client, voice, fmt)
             report["tts"].append(res)
             status = "PASS" if res["ok"] else "FAIL"
-            print(f"  [{status}] voice={voice:10s} fmt={fmt:4s} latency={res['latency_s']}s")
+            info = f"bytes={res.get('bytes')}" if res["ok"] else res.get("error")
+            print(f"  [{status}] voice={voice:10s} fmt={fmt:4s} latency={res['latency_s']}s {info}")
             if res["ok"]:
                 generated_audio.append(ROOT_DIR / res["file"])
+            pace()
 
     print("\n=== 5. Speech-to-Text (whisper-1) ===")
-    if generated_audio:
-        for audio_file in generated_audio[:2]:
-            res = test_stt(client, audio_file)
-            report["stt"].append(res)
-            status = "PASS" if res["ok"] else "FAIL"
-            print(f"  [{status}] {audio_file.name:20s} latency={res['latency_s']}s text={res.get('transcript', res.get('error'))}")
-    else:
-        print("  [SKIP] No TTS audio succeeded; provide a sample WAV/MP3 to test whisper-1.")
+    if not generated_audio:
+        # Create a tiny valid 16kHz mono silent WAV so we still probe whisper-1 endpoint behavior.
+        fallback_wav = OUTPUT_DIR / "silent_probe.wav"
+        with wave.open(str(fallback_wav), "wb") as wf:
+            wf.setnchannels(1)
+            wf.setsampwidth(2)
+            wf.setframerate(16000)
+            wf.writeframes(b"\x00\x00" * 16000)
+        generated_audio.append(fallback_wav)
+
+    for audio_file in generated_audio[:2]:
+        res = test_stt(client, audio_file)
+        report["stt"].append(res)
+        status = "PASS" if res["ok"] else "FAIL"
+        print(f"  [{status}] {audio_file.name:20s} latency={res['latency_s']}s info={res.get('transcript', res.get('error'))}")
+        pace()
 
     report_path = OUTPUT_DIR / "smoke_report.json"
     report_path.write_text(json.dumps(report, indent=2), encoding="utf-8")
@@ -338,3 +392,4 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+
