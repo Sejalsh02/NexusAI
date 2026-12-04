@@ -25,11 +25,13 @@ node_modules/
 frontend/dist/
 .vite/
 
-# Smoke test generated outputs
+# Smoke test generated outputs & runtime uploads/audio
 scripts/smoke_output/
+data/
 
 # OS / Editor
 .DS_Store
 Thumbs.db
 .vscode/
 .idea/
+
