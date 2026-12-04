@@ -1,0 +1,35 @@
+# Secrets & environment variables (never commit .env!)
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.pytest_cache/
+*.egg-info/
+dist/
+build/
+
+# SQLite databases
+*.db
+*.sqlite
+*.sqlite3
+
+# Frontend (Node / Vite)
+node_modules/
+frontend/dist/
+.vite/
+
+# Smoke test generated outputs
+scripts/smoke_output/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
