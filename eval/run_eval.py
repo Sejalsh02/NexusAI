@@ -52,6 +52,7 @@ def main() -> None:
     parser.add_argument("--model", default=None, help="Override extraction/vision model ID for comparison.")
     parser.add_argument("--pace", type=float, default=6.5, help="Seconds to sleep between API calls (10 req/min limit).")
     parser.add_argument("--limit", type=int, default=0, help="Optional max cases to run (0 = all).")
+    parser.add_argument("--use-cache", action="store_true", help="Enable SQLite response cache during eval.")
     args = parser.parse_args()
 
     init_db()
@@ -100,6 +101,7 @@ def main() -> None:
                     img_path.read_bytes(),
                     _mime_for_image(img_path),
                     VisionExtractionSchema,
+                    use_cache=args.use_cache,
                 )
                 source_text = vision_res.transcription
                 extracted_fields = vision_res.fields
@@ -108,6 +110,7 @@ def main() -> None:
                     EXTRACTION_SYSTEM_PROMPT,
                     build_extraction_user_prompt(criteria, source_text or ""),
                     ExtractionResultSchema,
+                    use_cache=args.use_cache,
                 )
                 extracted_fields = text_res.fields
         except NexusCallError as exc:

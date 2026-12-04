@@ -75,7 +75,7 @@ class ExtractedFieldSchema(BaseModel):
     event_date: str | None = None
     source_quote: str | None = None
     conflicting_quote: str | None = None
-    status: FieldStatus
+    status: FieldStatus = "found"
 
     @field_validator("field")
     @classmethod

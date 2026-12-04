@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import base64
+import hashlib
 import json
 import re
 import time
@@ -14,7 +15,7 @@ from openai import APIStatusError, AuthenticationError, OpenAI, RateLimitError
 from pydantic import BaseModel, ValidationError
 
 from backend.config import get_settings
-from backend.db import log_ai_usage
+from backend.db import get_cached_response, log_ai_usage, set_cached_response
 
 SchemaT = TypeVar("SchemaT", bound=BaseModel)
 
@@ -31,6 +32,14 @@ _NEXUS_FALLBACK_MODEL = {
 # Remember models that returned upstream 401/402 in this process so we do not
 # waste Nexus rate-limit quota repeating known-broken upstream calls.
 _BROKEN_UPSTREAM_MODELS: set[str] = set()
+
+# Explicit output token caps per operation (Phase 4 token optimization).
+_MAX_TOKENS_BY_PURPOSE = {
+    "criteria_parse": 650,
+    "extract_text": 480,
+    "extract_vision": 800,
+    "patient_message": 200,
+}
 
 
 class NexusCallError(RuntimeError):
@@ -83,18 +92,54 @@ class NexusClient:
         messages: list[dict[str, Any]],
         schema_cls: type[SchemaT],
         max_tokens: int | None = None,
+        use_cache: bool = True,
     ) -> tuple[SchemaT, dict[str, Any]]:
         """
         Execute a chat completion and validate JSON against a Pydantic schema.
 
-        Retries once on invalid JSON/schema validation, and falls back once within
-        Nexus models if the configured model fails upstream auth/billing (401/402).
+        Uses SQLite response caching (when use_cache=True), enforces max_tokens output
+        limits, requests JSON object mode, retries once on invalid JSON/schema validation,
+        and falls back once within Nexus models on upstream 401/402 errors.
         """
+        effective_max_tokens = max_tokens if max_tokens is not None else _MAX_TOKENS_BY_PURPOSE.get(purpose)
+        cache_payload = json.dumps({"purpose": purpose, "model": model, "messages": messages}, sort_keys=True)
+        cache_key = hashlib.sha256(cache_payload.encode("utf-8")).hexdigest()
+
+        if use_cache:
+            cached = get_cached_response(cache_key, db_path=self.db_path)
+            if cached:
+                try:
+                    validated = schema_cls.model_validate_json(cached["response_json"])
+                    log_ai_usage(
+                        purpose=f"{purpose}_cache_hit",
+                        requested_model=model,
+                        model_used=cached["model_used"],
+                        latency_ms=0,
+                        success=True,
+                        input_tokens=0,
+                        output_tokens=0,
+                        reasoning_tokens=0,
+                        total_tokens=0,
+                        db_path=self.db_path,
+                    )
+                    return validated, {
+                        "model_used": cached["model_used"],
+                        "cached": True,
+                        "input_tokens": 0,
+                        "output_tokens": 0,
+                        "reasoning_tokens": 0,
+                        "total_tokens": 0,
+                        "latency_ms": 0,
+                    }
+                except ValidationError:
+                    pass
+
         current_model = model
         fallback = _NEXUS_FALLBACK_MODEL.get(purpose)
         if current_model in _BROKEN_UPSTREAM_MODELS and fallback and fallback != current_model:
             current_model = fallback
         fallback_used = current_model != model
+        use_json_mode = current_model in ("gemma-4-e2b", "nova-micro")
         attempt = 0
 
         while attempt < 2:
@@ -105,8 +150,10 @@ class NexusClient:
                 "messages": messages,
                 "temperature": 0.0,
             }
-            if max_tokens is not None:
-                kwargs["max_tokens"] = max_tokens
+            if effective_max_tokens is not None:
+                kwargs["max_tokens"] = effective_max_tokens
+            if use_json_mode:
+                kwargs["response_format"] = {"type": "json_object"}
 
             try:
                 resp = self._client.chat.completions.create(**kwargs)
@@ -129,8 +176,17 @@ class NexusClient:
                         total_tokens=tot_tok,
                         db_path=self.db_path,
                     )
+                    if use_cache:
+                        set_cached_response(
+                            cache_key=cache_key,
+                            purpose=purpose,
+                            model_used=current_model,
+                            response_json=validated.model_dump_json(),
+                            db_path=self.db_path,
+                        )
                     return validated, {
                         "model_used": current_model,
+                        "cached": False,
                         "input_tokens": in_tok,
                         "output_tokens": out_tok,
                         "reasoning_tokens": reason_tok,
@@ -168,11 +224,16 @@ class NexusClient:
                     error_message=f"{type(api_err).__name__} ({status_code}): {api_err}",
                     db_path=self.db_path,
                 )
+                if status_code == 400 and use_json_mode:
+                    use_json_mode = False
+                    attempt = 0
+                    continue
                 fallback = _NEXUS_FALLBACK_MODEL.get(purpose)
                 if status_code in (401, 402) and not fallback_used and fallback and fallback != current_model:
                     _BROKEN_UPSTREAM_MODELS.add(current_model)
                     fallback_used = True
                     current_model = fallback
+                    use_json_mode = current_model in ("gemma-4-e2b", "nova-micro")
                     attempt = 0  # Give the working Nexus fallback model a clean retry budget.
                     continue
                 if isinstance(api_err, RateLimitError) or status_code == 429:
@@ -197,7 +258,7 @@ class NexusClient:
         raise NexusCallError("Nexus structured call failed unexpectedly.")
 
     def parse_criteria(
-        self, system_prompt: str, user_prompt: str, schema_cls: type[SchemaT]
+        self, system_prompt: str, user_prompt: str, schema_cls: type[SchemaT], *, use_cache: bool = True
     ) -> tuple[SchemaT, dict[str, Any]]:
         return self._call_chat_validated(
             purpose="criteria_parse",
@@ -207,10 +268,11 @@ class NexusClient:
                 {"role": "user", "content": user_prompt},
             ],
             schema_cls=schema_cls,
+            use_cache=use_cache,
         )
 
     def extract_from_text(
-        self, system_prompt: str, user_prompt: str, schema_cls: type[SchemaT]
+        self, system_prompt: str, user_prompt: str, schema_cls: type[SchemaT], *, use_cache: bool = True
     ) -> tuple[SchemaT, dict[str, Any]]:
         return self._call_chat_validated(
             purpose="extract_text",
@@ -220,6 +282,7 @@ class NexusClient:
                 {"role": "user", "content": user_prompt},
             ],
             schema_cls=schema_cls,
+            use_cache=use_cache,
         )
 
     def vision_transcribe_and_extract(
@@ -229,6 +292,8 @@ class NexusClient:
         image_bytes: bytes,
         mime_type: str,
         schema_cls: type[SchemaT],
+        *,
+        use_cache: bool = True,
     ) -> tuple[SchemaT, dict[str, Any]]:
         encoded = base64.b64encode(image_bytes).decode("ascii")
         data_url = f"data:{mime_type};base64,{encoded}"
@@ -246,10 +311,11 @@ class NexusClient:
                 },
             ],
             schema_cls=schema_cls,
+            use_cache=use_cache,
         )
 
     def generate_patient_message(
-        self, system_prompt: str, user_prompt: str, schema_cls: type[SchemaT]
+        self, system_prompt: str, user_prompt: str, schema_cls: type[SchemaT], *, use_cache: bool = True
     ) -> tuple[SchemaT, dict[str, Any]]:
         return self._call_chat_validated(
             purpose="patient_message",
@@ -259,6 +325,7 @@ class NexusClient:
                 {"role": "user", "content": user_prompt},
             ],
             schema_cls=schema_cls,
+            use_cache=use_cache,
         )
 
     def transcribe_audio(

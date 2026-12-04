@@ -76,6 +76,14 @@ def init_db(db_path: Path | None = None) -> None:
                 success INTEGER NOT NULL,
                 error_message TEXT
             );
+
+            CREATE TABLE IF NOT EXISTS ai_response_cache (
+                cache_key TEXT PRIMARY KEY,
+                purpose TEXT NOT NULL,
+                model_used TEXT NOT NULL,
+                response_json TEXT NOT NULL,
+                created_at TEXT NOT NULL
+            );
             """
         )
 
@@ -161,6 +169,32 @@ def get_usage_summary(db_path: Path | None = None) -> dict[str, Any]:
         "summary": dict(agg) if agg else {},
         "logs": [dict(r) for r in rows],
     }
+
+
+def get_cached_response(cache_key: str, db_path: Path | None = None) -> dict[str, Any] | None:
+    """Return cached validated JSON response for repeated identical requests."""
+    with get_connection(db_path) as conn:
+        row = conn.execute(
+            "SELECT model_used, response_json FROM ai_response_cache WHERE cache_key = ?",
+            (cache_key,),
+        ).fetchone()
+    if not row:
+        return None
+    return {"model_used": row["model_used"], "response_json": row["response_json"]}
+
+
+def set_cached_response(
+    cache_key: str, purpose: str, model_used: str, response_json: str, db_path: Path | None = None
+) -> None:
+    """Persist a validated structured response in SQLite cache."""
+    with get_connection(db_path) as conn:
+        conn.execute(
+            """
+            INSERT OR REPLACE INTO ai_response_cache (cache_key, purpose, model_used, response_json, created_at)
+            VALUES (?, ?, ?, ?, ?)
+            """,
+            (cache_key, purpose, model_used, response_json, _utc_now()),
+        )
 
 
 def save_trial(
