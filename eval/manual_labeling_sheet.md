@@ -13,20 +13,20 @@ Fill each cell with `met`, `not_met`, or `unknown`, then copy your labels into `
 
 | Case ID | C1 (Age) | C2 (HbA1c) | C3 (No Insulin) | C4 (eGFR) | C5 (Preg) | C6 (MI <=6m) |
 |---|---|---|---|---|---|---|
-| SYN-01 | | | | | | |
-| SYN-02 | | | | | | |
-| SYN-03 | | | | | | |
-| SYN-04 | | | | | | |
-| SYN-05 | | | | | | |
-| SYN-06 | | | | | | |
-| SYN-07 | | | | | | |
-| SYN-08 | | | | | | |
-| SYN-09 | | | | | | |
-| SYN-10 | | | | | | |
-| SYN-11 | | | | | | |
-| SYN-12 | | | | | | |
-| SYN-13 | | | | | | |
-| SYN-14 | | | | | | |
-| SYN-15 | | | | | | |
-| SYN-16 | | | | | | |
+| SYN-01 | met | met | met | met | not_met | not_met |
+| SYN-02 | met | met | met | unknown | unknown | not_met |
+| SYN-03 | met | met | met | met | not_met | unknown |
+| SYN-04 | met | met | unknown | met | not_met | not_met |
+| SYN-05 | not_met | met | met | met | not_met | not_met |
+| SYN-06 | met | met | met | met | not_met | not_met |
+| SYN-07 | met | not_met | not_met | met | not_met | met |
+| SYN-08 | met | unknown | met | met | not_met | unknown |
+| SYN-09 | met | met | met | met | not_met | not_met |
+| SYN-10 | met | met | met | not_met | met | not_met |
+| SYN-11 | met | met | unknown | unknown | unknown | unknown |
+| SYN-12 | met | met | met | met | not_met | unknown |
+| SYN-13 | met | met | met | met | not_met | not_met |
+| SYN-14 | met | not_met | met | met | not_met | met |
+| SYN-15 | met | unknown | met | met | not_met | not_met |
+| SYN-16 | met | met | met | met | not_met | not_met |
 
