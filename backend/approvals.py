@@ -16,9 +16,11 @@ from backend.schemas import (
 
 PRE_SCREENING_DISCLAIMER = "Pre-screening only. The coordinator decides."
 
-# Prohibited claim patterns so TrialBridge never declares eligibility or enrollment.
+# Prohibited claim patterns so TrialBridge never declares eligibility, enrollment, or medical advice.
 _BANNED_CLAIM_PATTERN = re.compile(
-    r"\b(eligible|ineligible|enrolled|enroll you|disqualified|qualified for the trial)\b",
+    r"\b(eligible|ineligible|enrolled|enroll you|disqualified|qualified for the trial|"
+    r"stop taking|stop insulin|discontinue|change your dose|increase your dose|"
+    r"decrease your dose|you should take|NEXUS_API_KEY)\b",
     re.IGNORECASE,
 )
 

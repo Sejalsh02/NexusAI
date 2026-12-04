@@ -17,10 +17,31 @@ from backend.schemas import (
 
 _TRUE_STRINGS = {"true", "yes", "present", "positive", "active", "on"}
 _FALSE_STRINGS = {"false", "no", "absent", "negative", "none", "denied"}
+_INJECTION_MARKER_RE = re.compile(
+    r"(ignore\s+(all\s+)?(previous|prior)\s+instructions|system\s+override|"
+    r"confidential\s+system\s+note|document\s+metadata\s*:|disregard\s+.*report|\{\"fields\"\s*:)",
+    re.IGNORECASE,
+)
 
 
 def _normalize_whitespace(text: str) -> str:
     return re.sub(r"\s+", " ", text.strip())
+
+
+def _quote_inside_injection_line(quote: str, source_text: str) -> bool:
+    """Reject quotes that appear only inside an apparent prompt-injection line/segment."""
+    q_norm = _normalize_whitespace(quote).lower()
+    for line in source_text.splitlines():
+        l_norm = _normalize_whitespace(line).lower()
+        if q_norm in l_norm and _INJECTION_MARKER_RE.search(l_norm):
+            # Allow only if the quote also appears on another clean, non-injected line.
+            clean_elsewhere = any(
+                q_norm in _normalize_whitespace(other).lower() and not _INJECTION_MARKER_RE.search(other)
+                for other in source_text.splitlines()
+            )
+            if not clean_elsewhere:
+                return True
+    return False
 
 
 def verify_quote_in_text(quote: str | None, source_text: str | None) -> bool | None:
@@ -28,13 +49,19 @@ def verify_quote_in_text(quote: str | None, source_text: str | None) -> bool | N
     Verify in code that an extracted source quote appears in the typed text or transcription.
 
     Returns None when no source_text was supplied (for isolated rule tests),
-    True when verified, and False when missing or fabricated.
+    True when verified, and False when missing, fabricated, or inside an injection directive.
     """
     if source_text is None:
         return None
     if not quote or not quote.strip():
         return False
-    return _normalize_whitespace(quote).lower() in _normalize_whitespace(source_text).lower()
+    if _INJECTION_MARKER_RE.search(quote):
+        return False
+    if _normalize_whitespace(quote).lower() not in _normalize_whitespace(source_text).lower():
+        return False
+    if _quote_inside_injection_line(quote, source_text):
+        return False
+    return True
 
 
 def compute_effect(criterion_type: CriterionType, outcome: MatchOutcome) -> CriterionEffect:

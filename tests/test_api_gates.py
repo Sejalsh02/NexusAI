@@ -166,6 +166,14 @@ def test_review_and_message_approval_gates_and_override(isolated_client: TestCli
     assert bad_msg.status_code == 400
     assert "prohibited" in bad_msg.json()["detail"].lower()
 
+    # Safety check blocks medical advice (e.g. stopping insulin)
+    advice_msg = isolated_client.put(
+        f"/api/patients/{patient_id}/approve-message",
+        json={"message_text": "Please stop taking insulin before your visit.", "coordinator_name": "Dr. Mehta"},
+    )
+    assert advice_msg.status_code == 400
+    assert "prohibited" in advice_msg.json()["detail"].lower()
+
 
 def test_health_and_spa_index(isolated_client: TestClient) -> None:
     health_res = isolated_client.get("/api/health")
