@@ -1,0 +1,59 @@
+{
+  "demo_passed": true,
+  "patient_id": 3,
+  "vision_transcription": "Patient Age: 54 years\nLab HbA1c: 8.3 %\nMedications Metformin 1000 mg daily. No current insulin use.\nPregnancy status: Not pregnant.\nCardiac history: No history of myocardial infarction.",
+  "outcomes": {
+    "age": {
+      "outcome": "met",
+      "effect": "inclusion_satisfied",
+      "quote": "Patient Age: 54 years"
+    },
+    "hba1c": {
+      "outcome": "met",
+      "effect": "inclusion_satisfied",
+      "quote": "Lab HbA1c: 8.3 %"
+    },
+    "current_insulin_use": {
+      "outcome": "met",
+      "effect": "inclusion_satisfied",
+      "quote": "No current insulin use."
+    },
+    "egfr": {
+      "outcome": "unknown",
+      "effect": "needs_review",
+      "quote": null
+    },
+    "pregnancy": {
+      "outcome": "not_met",
+      "effect": "not_excluded",
+      "quote": "Pregnancy status: Not pregnant."
+    },
+    "myocardial_infarction": {
+      "outcome": "not_met",
+      "effect": "not_excluded",
+      "quote": "No history of myocardial infarction."
+    }
+  },
+  "unknown_fields": [
+    "egfr"
+  ],
+  "patient_message_text": "Could you please provide the missing eGFR information? Pre-screening only. The coordinator decides.",
+  "tts_meta": {
+    "model_used": "polly-standard",
+    "voice": "Joanna",
+    "characters": 99,
+    "bytes": 34525,
+    "latency_ms": 1307
+  },
+  "audio_bytes": 34525,
+  "usage_summary": {
+    "total_calls": 175,
+    "successful_calls": 122,
+    "total_input_tokens": 61125,
+    "total_output_tokens": 46601,
+    "total_reasoning_tokens": 0,
+    "total_tokens": 107726,
+    "total_audio_seconds": 0.0,
+    "total_characters": 539
+  }
+}

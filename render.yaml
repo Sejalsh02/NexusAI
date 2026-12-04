@@ -1,0 +1,28 @@
+services:
+  - type: web
+    name: trialbridge
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: PORT
+        value: 10000
+      - key: NEXUS_API_KEY
+        sync: false
+      - key: NEXUS_API_BASE_URL
+        value: https://nexusapi.navigatelabs.ai/v1
+      - key: NEXUS_MODEL_CRITERIA
+        value: nova-micro
+      - key: NEXUS_MODEL_EXTRACTION
+        value: gemma-4-e2b
+      - key: NEXUS_MODEL_VISION
+        value: gemma-4-e2b
+      - key: NEXUS_MODEL_PATIENT_MESSAGE
+        value: nova-micro
+      - key: NEXUS_MODEL_STT
+        value: whisper-1
+      - key: NEXUS_MODEL_TTS
+        value: polly-standard
+      - key: NEXUS_TTS_VOICE
+        value: Joanna
+

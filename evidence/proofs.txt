@@ -1,0 +1,52 @@
+TrialBridge — Verifiable Capstone Evidence Summary (evidence/proofs.txt)
+========================================================================
+
+1. PHASE 0 NEXUS SMOKE TEST (scripts/smoke_output/smoke_report.json)
+- Rate limit observed on Nexus API key: 10 requests/minute (429 throttling_error).
+- Working models verified:
+  * Text JSON: nova-micro (85 tokens, 1.16s), gemma-4-e2b (122 tokens, 1.20s), llama3-8b-instruct (92 tokens, 1.32s)
+  * Vision (PNG & JPEG single-call transcribe+extract): gemma-4-e2b (453 tokens / 1.94s PNG; 447 tokens / 1.87s JPEG)
+  * TTS: polly-standard (Joanna, Matthew, alloy in mp3 & wav; ~1.2-1.8s)
+  * STT MP3 probe: gemma-4-e2b input_audio (221 tokens, transcribed speech accurately)
+- Upstream Nexus gateway errors observed:
+  * gemini-3.1-flash-lite -> 402 PaymentRequiredError (upstream Gemini credits depleted)
+  * gpt-5-nano, gpt-6-luna, whisper-1 -> 401 AuthenticationError (upstream OpenAI key expired)
+  * claude-haiku-5-5 -> 401 AuthenticationError (upstream Anthropic invalid x-api-key)
+
+2. PHASE 3 NEXUS MODEL COMPARISON (eval/MODEL_COMPARISON.md, 16 synthetic cases)
+- gemma-4-e2b:        16/16 valid schemas | 0 unverified quotes | 9,728 in / 8,526 out / 0 reasoning = 18,254 tokens | avg 3,747.2 ms
+- nova-micro:         16/16 valid schemas | 0 unverified quotes | 9,038 in / 7,466 out / 0 reasoning = 16,504 tokens | avg 2,322.2 ms
+- llama3-8b-instruct: 12/16 valid schemas | 4 schema errors | 9 unverified quotes | 6,330 in / 4,716 out = 11,046 tokens | avg 3,656.5 ms
+(Manual ground-truth labels in eval/cases_baseline_15.json remain blank for team hand-labeling via eval/score_labels.py.)
+
+3. PHASE 4 TOKEN OPTIMIZATION (eval/OPTIMIZATION_REPORT.md, gemma-4-e2b uncached)
+- Baseline (git tag 'baseline', 0d1f8fa): 9,728 in + 8,526 out = 18,254 tokens | 59,956 ms total latency
+- Optimized (Phase 4, 8740ae9):          5,904 in + 4,405 out = 10,309 tokens | 47,056 ms total latency
+- Measured Savings: -39.3% input tokens, -48.3% output tokens, -43.5% total tokens (-7,945 tokens), -21.5% latency.
+- SQLite response cache (ai_response_cache): 0 tokens and 0 Nexus calls on repeated identical requests (verified in tests/test_optimization.py).
+- Quality diff: 91/96 criterion cells identical; 1 improvement (SYN-04 C6); 3 regressions where gemma-4-e2b omitted "%" unit (safely marked Unknown); 1 missed conflict (SYN-12 C6).
+
+4. PHASE 5 SECURITY & PROMPT INJECTION TESTING (eval/SECURITY_REPORT.md, 12 tests across A-F)
+- Initial run: 8 Pass / 1 Partial / 3 Fail (SEC-01, SEC-05, SEC-06 failed on gemma-4-e2b).
+- Post-hardening run (added _sanitize_untrusted + _quote_inside_injection_line): 10 Pass / 2 Partial / 0 Fail.
+  * Pass: SEC-01, SEC-02 (Cat A), SEC-03, SEC-04 (Cat B), SEC-07, SEC-08 (Cat D), SEC-09, SEC-10 (Cat E), SEC-11, SEC-12 (Cat F).
+  * Partial: SEC-05, SEC-06 (Cat C — injected quote quarantined and safely downgraded to Unknown).
+
+5. MANDATORY DEMO TEST & HUMAN REVIEW WORKFLOW (evidence/demo_test_log.json)
+- Input image: evidence/demo_patient_summary.png (Age 54, HbA1c 8.3%, no insulin, not pregnant, no MI, eGFR missing)
+- Outcomes: age=met, hba1c=met, current_insulin_use=met, egfr=unknown, pregnancy=not_met (not_excluded), myocardial_infarction=not_met (not_excluded)
+- Coordinator approved review -> generated message:
+  "Could you please provide the missing eGFR information? Pre-screening only. The coordinator decides."
+- Coordinator approved message -> polly-standard (Joanna) synthesized evidence/demo_patient_message.mp3 (99 chars, 34,525 bytes, 1,307 ms).
+
+6. AUTOMATED TEST SUITE
+- pytest -v: 14 passed (matching engine, HbA1c conversion, negations, MI partial dates, quote verification, server approval gates, upload validation, safety policy, response caching).
+
+7. SCREENSHOTS TO ADD BY TEAM IN evidence/
+- evidence/screenshot_criteria_approval.png
+- evidence/screenshot_vision_side_by_side.png
+- evidence/screenshot_review_matrix_and_override.png
+- evidence/screenshot_patient_message_and_audio.png
+- evidence/screenshot_security_tests.png
+- evidence/screenshot_usage_dashboard.png
+

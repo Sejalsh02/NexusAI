@@ -1,0 +1,15 @@
+.env
+.env.*
+.git
+__pycache__/
+*.py[cod]
+*.db
+*.sqlite
+data/
+frontend/node_modules/
+frontend/dist/
+scripts/smoke_output/
+eval/
+evidence/
+Capstone Project Guidelines.pdf
+
