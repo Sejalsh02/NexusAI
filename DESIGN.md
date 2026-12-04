@@ -88,3 +88,4 @@ All AI calls route exclusively through `nexus_client.py` to `https://nexusapi.na
 - **Synthetic Clinical Summaries:** 100% synthetic team-authored summaries and team-photographed printouts (zero real PHI/PII; licensed MIT/CC0 within this repo).
 - **Real Trial Reference:** Public eligibility metadata from ClinicalTrials.gov **NCT03315143** (U.S. National Library of Medicine public domain registry).
 - **Guidelines Alignment Note:** Section 3.3 of the Capstone Guidelines mentions *"at least 2 input modalities and atleast 1 output modalities"* in prose while Sections 2.1, 9, and 10 specify **at least 2 input and 2 output modalities**. TrialBridge implements **3 input modalities** (text, image, audio) and **2 output modalities** (text, audio), satisfying all sections.
+
