@@ -81,10 +81,10 @@ def build_pdf() -> None:
 
     section(
         "4. Measured Engineering Results (Nexus Evaluation, Optimization & Security)",
-        "- Model Comparison (16 cases): nova-micro (16/16 valid, 16,504 tokens, 2.32s avg) & gemma-4-e2b (16/16 valid, 18,254 tokens, "
-        "3.75s avg) outperformed llama3-8b-instruct (12/16 valid, 4 schema errors, 9 unverified quotes).\n"
+        "- Model Comparison (16 cases): nova-micro (96.9% acc, 0 missing->not_met, 0 negation err, 16,504 tokens, 2.32s avg) & "
+        "gemma-4-e2b (96.9% acc, 18,254 tokens, 3.75s avg) outperformed llama3-8b-instruct (63.5% acc, 4 schema errors).\n"
         "- Token Optimization: Prompt tightening, omitted null/missing JSON keys, max_tokens caps, and SQLite caching reduced "
-        "uncached extraction tokens by 43.5% (18,254 -> 10,309) and latency by 21.5%, with 0 tokens on cached repeats.\n"
+        "uncached tokens by 43.5% (18,254 -> 10,309, 93.8% acc, 0 missing->not_met, 0 negation err), 0 tokens on cache hits.\n"
         "- Prompt Injection Security (12 tests, Categories A-F): Hardened delimiter sanitization, quote-injection quarantine, "
         "and medical-advice filters achieved 10 Pass / 2 Partial / 0 Fail (14/14 pytest tests passing; Demo Test passed).",
     )

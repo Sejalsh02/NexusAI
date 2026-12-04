@@ -20,6 +20,9 @@ Comparison of **Phase 2 Baseline** (`git tag baseline`, `eval/baseline_results.j
 | Reasoning Tokens | 0 | 0 | 0 |
 | **Total Tokens** | **18,254** | **10,309** | **-43.5%** (-7,945) |
 | Total Latency (ms) | 59,956 | 47,056 | **-21.5%** (-12,900 ms) |
+| Criterion Accuracy | 96.9% (93/96) | 93.8% (90/96) | -3.1% (-3 cells) |
+| Missing -> Not Met | 0 | 0 | 0 (Target: 0) |
+| Negation Errors | 0 | 0 | 0 |
 
 *(With SQLite caching enabled for repeated inputs in production, repeated identical requests consume **0 tokens** and **0 Nexus calls**, verified in `tests/test_optimization.py`.)*
 

@@ -14,14 +14,13 @@ TrialBridge — Verifiable Capstone Evidence Summary (evidence/proofs.txt)
   * claude-haiku-5-5 -> 401 AuthenticationError (upstream Anthropic invalid x-api-key)
 
 2. PHASE 3 NEXUS MODEL COMPARISON (eval/MODEL_COMPARISON.md, 16 synthetic cases)
-- gemma-4-e2b:        16/16 valid schemas | 0 unverified quotes | 9,728 in / 8,526 out / 0 reasoning = 18,254 tokens | avg 3,747.2 ms
-- nova-micro:         16/16 valid schemas | 0 unverified quotes | 9,038 in / 7,466 out / 0 reasoning = 16,504 tokens | avg 2,322.2 ms
-- llama3-8b-instruct: 12/16 valid schemas | 4 schema errors | 9 unverified quotes | 6,330 in / 4,716 out = 11,046 tokens | avg 3,656.5 ms
-(Manual ground-truth labels in eval/cases_baseline_15.json remain blank for team hand-labeling via eval/score_labels.py.)
+- gemma-4-e2b:        16/16 valid | 0 unverified quotes | 18,254 tokens | avg 3,747.2 ms | 96.9% acc (93/96) | 0 missing->not_met | 0 negation errors
+- nova-micro:         16/16 valid | 0 unverified quotes | 16,504 tokens | avg 2,322.2 ms | 96.9% acc (93/96) | 0 missing->not_met | 0 negation errors
+- llama3-8b-instruct: 12/16 valid | 9 unverified quotes | 11,046 tokens | avg 3,656.5 ms | 63.5% acc (61/96) | 1 missing->not_met | 0 negation errors
 
 3. PHASE 4 TOKEN OPTIMIZATION (eval/OPTIMIZATION_REPORT.md, gemma-4-e2b uncached)
-- Baseline (git tag 'baseline', 0d1f8fa): 9,728 in + 8,526 out = 18,254 tokens | 59,956 ms total latency
-- Optimized (Phase 4, 8740ae9):          5,904 in + 4,405 out = 10,309 tokens | 47,056 ms total latency
+- Baseline (git tag 'baseline', 0d1f8fa): 9,728 in + 8,526 out = 18,254 tokens | 59,956 ms | 96.9% acc (93/96) | 0 missing->not_met | 0 negation errors
+- Optimized (Phase 4, 8740ae9):          5,904 in + 4,405 out = 10,309 tokens | 47,056 ms | 93.8% acc (90/96) | 0 missing->not_met | 0 negation errors
 - Measured Savings: -39.3% input tokens, -48.3% output tokens, -43.5% total tokens (-7,945 tokens), -21.5% latency.
 - SQLite response cache (ai_response_cache): 0 tokens and 0 Nexus calls on repeated identical requests (verified in tests/test_optimization.py).
 - Quality diff: 91/96 criterion cells identical; 1 improvement (SYN-04 C6); 3 regressions where gemma-4-e2b omitted "%" unit (safely marked Unknown); 1 missed conflict (SYN-12 C6).

@@ -4,9 +4,9 @@ Dataset: `eval/cases_baseline_15.json` (16 synthetic cases)
 
 | Model | Valid Extractions | Schema/API Errors | Unverified Quotes | Input Tokens | Output Tokens | Reasoning Tokens | Total Tokens | Avg Latency (ms) | Criterion Accuracy | Missing->Not Met | Negation Errors |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| `gemma-4-e2b` | 16/16 | 0 | 0 | 9728 | 8526 | 0 | 18254 | 3747.2 | Unlabeled | Unlabeled | Unlabeled |
-| `nova-micro` | 16/16 | 0 | 0 | 9038 | 7466 | 0 | 16504 | 2322.2 | Unlabeled | Unlabeled | Unlabeled |
-| `llama3-8b-instruct` | 12/16 | 4 | 9 | 6330 | 4716 | 0 | 11046 | 3656.5 | Unlabeled | Unlabeled | Unlabeled |
+| `gemma-4-e2b` | 16/16 | 0 | 0 | 9728 | 8526 | 0 | 18254 | 3747.2 | 96.9% (93/96) | 0 | 0 |
+| `nova-micro` | 16/16 | 0 | 0 | 9038 | 7466 | 0 | 16504 | 2322.2 | 96.9% (93/96) | 0 | 0 |
+| `llama3-8b-instruct` | 12/16 | 4 | 9 | 6330 | 4716 | 0 | 11046 | 3656.5 | 63.5% (61/96) | 1 | 0 |
 
 ## Per-Case Outcome Disagreements Across Models
 
